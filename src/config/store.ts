@@ -14,7 +14,7 @@ export const storeConfig = {
   assets: {
     logo: "/brand/logo.jpg",
     logoDark: "/brand/logo.jpg",
-    mark: "/brand/favicon.png",
+    mark: "/brand/logo-round.png",
     storeImage: "/brand/store-scene.svg",
     poster: "/brand/store-bg.png",
     heroVideo: "/brand/hero.mp4",

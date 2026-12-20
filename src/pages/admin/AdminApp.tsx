@@ -52,7 +52,7 @@ function AdminAccessDenied() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
-      <BrandLogo className="mb-6" imgClassName="h-16" />
+      <BrandLogo className="mb-6" size="lg" withName nameClassName="text-ink" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminLogin")}</h1>
       <p className="mt-4 text-sm text-red-700">{t("adminDenied")}</p>
       <div className="mt-6 flex flex-col gap-3">
@@ -75,7 +75,7 @@ function AdminSetupPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
-      <BrandLogo className="mb-6" imgClassName="h-16" />
+      <BrandLogo className="mb-6" size="lg" withName nameClassName="text-ink" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminSetup")}</h1>
       <form
         className="mt-6 space-y-3"
@@ -105,7 +105,7 @@ function AdminLoginPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
-      <BrandLogo className="mb-6" imgClassName="h-16" />
+      <BrandLogo className="mb-6" size="lg" withName nameClassName="text-ink" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminLogin")}</h1>
       <form
         className="mt-6 space-y-3"
@@ -159,7 +159,7 @@ function AdminLayout() {
       <header className="sticky top-0 z-30 bg-adegso text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/admin" aria-label="ADEGSO ORIENTAL">
-            <BrandLogo imgClassName="h-10" />
+            <BrandLogo size="sm" withName nameClassName="hidden sm:block" />
           </Link>
           <div className="flex items-center gap-3">
             <LanguageSwitch />

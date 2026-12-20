@@ -55,7 +55,7 @@ export function Hero() {
 
       <Container className="relative grid min-h-[92svh] items-end gap-8 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-16">
         <div className="hero-copy">
-          <BrandLogo imgClassName="h-20 sm:h-24" />
+          <BrandLogo size="lg" />
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.28em] text-white/75">{t("heroKicker")}</p>
           <h1 className="mt-3 max-w-xl font-display text-6xl font-bold uppercase leading-none sm:text-7xl">
             {storeConfig.name}

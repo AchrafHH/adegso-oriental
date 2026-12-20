@@ -71,7 +71,7 @@ export function Header() {
         </button>
 
         <Link to="/" className="min-w-0" aria-label={storeConfig.name}>
-          <BrandLogo imgClassName="h-10 sm:h-12" />
+          <BrandLogo size="sm" withName nameClassName="hidden sm:block" />
         </Link>
 
         <form onSubmit={onSearch} className="ms-auto hidden min-w-0 flex-1 items-center gap-2 md:flex">
