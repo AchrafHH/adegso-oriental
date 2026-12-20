@@ -114,12 +114,21 @@ export const useDbStore = create<DbState>()(
         });
         if (userId && role === "admin") {
           const admin = await fetchAdminData();
+          const current = get().accounts.find((item) => item.id === userId);
           set({
             orders: admin.orders,
             deliveries: admin.deliveries,
             stockMovements: admin.stockMovements,
             activityLogs: admin.activityLogs,
-            accounts: admin.accounts,
+            accounts: admin.accounts.some((item) => item.id === userId)
+              ? admin.accounts.map((item) =>
+                  item.id === userId && (item.role === "admin" || current?.role === "admin" || role === "admin")
+                    ? { ...item, role: "admin" }
+                    : item,
+                )
+              : current
+                ? [...admin.accounts, { ...current, role: "admin" }]
+                : admin.accounts,
           });
           return;
         }

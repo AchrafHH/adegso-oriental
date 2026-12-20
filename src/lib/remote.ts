@@ -1,3 +1,4 @@
+import { resolveAccountRole, resolveAccountRoleForUser } from "@/lib/roles";
 import { supabase } from "@/lib/supabase";
 import type { Category, Manufacturer, Product } from "@/types/catalog";
 import type {
@@ -208,6 +209,8 @@ export async function fetchAdminData() {
   ]);
 
   if (orders.error) throw orders.error;
+  if (roles.error) throw roles.error;
+  if (profiles.error) throw profiles.error;
 
   const itemRows = (items.data ?? []) as Array<Record<string, unknown>>;
   return {
@@ -230,7 +233,10 @@ export async function fetchAdminData() {
       createdAt: String(row.created_at),
     })) as AdminActivityLog[],
     accounts: ((profiles.data ?? []) as Array<Record<string, unknown>>).map((profile) => {
-      const role = ((roles.data ?? []) as Array<{ user_id: string; role: Account["role"] }>).find((item) => item.user_id === profile.id)?.role ?? "customer";
+      const role = resolveAccountRoleForUser(
+        (roles.data ?? []) as Array<{ user_id: string; role: Account["role"] }>,
+        String(profile.id),
+      );
       return {
         id: String(profile.id),
         email: String(profile.email ?? ""),
@@ -255,19 +261,20 @@ export async function fetchCustomerData(userId: string) {
     client.from("user_roles").select("*").eq("user_id", userId),
   ]);
 
+  if (roles.error) throw roles.error;
+  if (profile.error) throw profile.error;
+
   const itemRows = (items.data ?? []) as Array<Record<string, unknown>>;
-  const role = ((roles.data ?? []) as Array<{ role: Account["role"] }>).some((item) => item.role === "admin") ? "admin" : "customer";
-  const account: Account | null = profile.data
-    ? {
-        id: userId,
-        email: String(profile.data.email ?? ""),
-        passwordHash: "",
-        fullName: String(profile.data.full_name ?? ""),
-        phone: String(profile.data.phone ?? ""),
-        role,
-        createdAt: String(profile.data.created_at ?? new Date().toISOString()),
-      }
-    : null;
+  const role = resolveAccountRole((roles.data ?? []) as Array<{ role: Account["role"] }>);
+  const account: Account = {
+    id: userId,
+    email: String(profile.data?.email ?? ""),
+    passwordHash: "",
+    fullName: String(profile.data?.full_name ?? ""),
+    phone: String(profile.data?.phone ?? ""),
+    role,
+    createdAt: String(profile.data?.created_at ?? new Date().toISOString()),
+  };
 
   return {
     account,

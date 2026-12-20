@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, NavLink, Navigate, Outlet, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 import { LayoutDashboard, Menu, Package, ShoppingBag, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
@@ -40,8 +40,29 @@ export function AdminGate() {
   const hasAdmin = remoteAdminExists ?? accounts.some((item) => item.role === "admin");
   if (!hasAdmin) return <AdminSetupPage />;
   if (!account) return <AdminLoginPage />;
-  if (account.role !== "admin") return <Navigate to="/" replace />;
+  if (account.role !== "admin") return <AdminAccessDenied />;
   return <AdminLayout />;
+}
+
+function AdminAccessDenied() {
+  const logout = useAuthStore((state) => state.logout);
+  const { t } = useI18n();
+
+  return (
+    <div className="mx-auto max-w-md px-4 py-12">
+      <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
+      <h1 className="font-display text-4xl font-bold uppercase">{t("adminLogin")}</h1>
+      <p className="mt-4 text-sm text-red-700">{t("adminDenied")}</p>
+      <div className="mt-6 flex flex-col gap-3">
+        <Button type="button" className="w-full" onClick={() => void logout()}>
+          {t("logout")}
+        </Button>
+        <Button to="/" variant="outline" className="w-full">
+          {t("backShop")}
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 function AdminSetupPage() {
@@ -72,6 +93,7 @@ function AdminSetupPage() {
 
 function AdminLoginPage() {
   const login = useAuthStore((state) => state.login);
+  const logout = useAuthStore((state) => state.logout);
   const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -87,7 +109,10 @@ function AdminLoginPage() {
           event.preventDefault();
           try {
             const account = await login(email, password);
-            if (account.role !== "admin") setError(t("invalidLogin"));
+            if (account.role !== "admin") {
+              await logout();
+              setError(t("adminDenied"));
+            }
           } catch {
             setError(t("invalidLogin"));
           }

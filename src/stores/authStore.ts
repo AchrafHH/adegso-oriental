@@ -20,18 +20,13 @@ type AuthState = {
 
 async function loadRemoteAccount(userId: string, email: string) {
   const customer = await fetchCustomerData(userId);
-  const account = customer.account ?? {
-    id: userId,
-    email,
-    passwordHash: "",
-    fullName: "",
-    phone: "",
-    role: "customer" as const,
-    createdAt: new Date().toISOString(),
+  const account = {
+    ...customer.account,
+    email: customer.account.email || email,
   };
   useDbStore.getState().saveAccount(account);
   await useDbStore.getState().hydrateRemote(userId, account.role);
-  return account;
+  return useDbStore.getState().accounts.find((item) => item.id === userId) ?? account;
 }
 
 export const useAuthStore = create<AuthState>()(
