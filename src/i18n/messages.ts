@@ -259,6 +259,10 @@ export const messages = {
     noPromo: "Aucun produit en promotion.",
     loading: "Chargement...",
     imageUrl: "Lien de la photo",
+    choosePhoto: "Prendre ou choisir une photo",
+    uploading: "Envoi de la photo...",
+    pauseVideo: "Mettre la vidéo en pause",
+    playVideo: "Lire la vidéo",
   },
   ar: {
     skip: "تخطي إلى المحتوى",
@@ -518,6 +522,10 @@ export const messages = {
     noPromo: "لا يوجد منتج في التخفيض.",
     loading: "جار التحميل...",
     imageUrl: "رابط الصورة",
+    choosePhoto: "التقاط صورة أو اختيارها",
+    uploading: "جارٍ إرسال الصورة...",
+    pauseVideo: "إيقاف الفيديو",
+    playVideo: "تشغيل الفيديو",
   },
 } as const;
 

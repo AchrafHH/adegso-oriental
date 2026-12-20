@@ -17,9 +17,9 @@ export function ProductCard({ product }: { product: Product }) {
   const inStock = product.stock > 0;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-      <Link to={`/produit/${product.slug}`} className="block">
-        <ProductVisual product={product} />
+    <article className="product-card flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+      <Link to={`/produit/${product.slug}`} className="block overflow-hidden">
+        <ProductVisual product={product} className="product-visual" />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap gap-2">

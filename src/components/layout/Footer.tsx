@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="mt-auto bg-qawi-dark text-white">
       <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-2xl font-bold uppercase">{storeConfig.name}</p>
+          <img src={storeConfig.assets.logo} alt={storeConfig.name} className="h-12 w-auto" />
           <p className="mt-3 text-sm text-white/80">{t("footerLead")}</p>
         </div>
         <div>

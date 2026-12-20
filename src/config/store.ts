@@ -11,6 +11,14 @@ export const storeConfig = {
     displayPhone: "+212616111376",
     url: "https://wa.me/212616111376",
   },
+  assets: {
+    logo: "/brand/logo.svg",
+    logoDark: "/brand/logo-dark.svg",
+    mark: "/brand/logo-mark.svg",
+    storeImage: "/brand/store-scene.svg",
+    poster: "/brand/store-bg.png",
+    heroVideo: "/brand/hero.mp4",
+  },
 } as const;
 
 export const brandIdentities = {

@@ -368,6 +368,18 @@ export async function remoteDeleteRate(id: string) {
   if (error) throw error;
 }
 
+export async function remoteUploadProductImage(file: File, productId: string) {
+  const client = requireClient();
+  const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+  const path = `${productId}/${Date.now()}.${extension}`;
+  const { error } = await client.storage.from("product-images").upload(path, file, {
+    upsert: true,
+    contentType: file.type || "image/jpeg",
+  });
+  if (error) throw error;
+  return client.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+}
+
 export async function remoteUpdateSettings(settings: StoreSettings) {
   const rows = [
     { key: "whatsapp_phone", value: settings.whatsappPhone },

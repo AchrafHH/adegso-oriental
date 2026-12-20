@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/types/catalog";
@@ -34,8 +35,10 @@ export function ProductRail({
           tone={tone}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <Reveal key={product.id} delay={index * 70}>
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
       </Container>

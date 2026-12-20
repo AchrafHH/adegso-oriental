@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-label="ADEGSO ORIENTAL">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2155C4"/>
+      <stop offset="1" stop-color="#1F4FA8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="4" width="64" height="64" rx="16" fill="url(#mark)"/>
+  <path d="M18 52 L32 16 L46 52 H39.5 L32 32 L24.5 52 Z" fill="#FFFFFF"/>
+  <rect x="24" y="44" width="16" height="4" rx="1" fill="#F47B20"/>
+  <text x="78" y="34" fill="#FFFFFF" font-family="Arial Narrow, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="1.5">ADEGSO</text>
+  <text x="78" y="56" fill="#F47B20" font-family="Arial Narrow, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3.2">ORIENTAL</text>
+</svg>

@@ -69,11 +69,8 @@ export function Header() {
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
 
-        <Link to="/" className="min-w-0">
-          <p className="font-display text-2xl font-bold uppercase leading-none tracking-wide">
-            {storeConfig.name}
-          </p>
-          <p className="text-xs text-white/80">ADEGSO · QAWI</p>
+        <Link to="/" className="min-w-0" aria-label={storeConfig.name}>
+          <img src={storeConfig.assets.logo} alt="" className="h-11 w-auto sm:h-12" />
         </Link>
 
         <form onSubmit={onSearch} className="ms-auto hidden min-w-0 flex-1 items-center gap-2 md:flex">

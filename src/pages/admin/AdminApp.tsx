@@ -6,6 +6,8 @@ import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import { useI18n } from "@/hooks/useI18n";
 import { formatDate, formatPrice } from "@/lib/format";
 import { createId } from "@/lib/ids";
+import { remoteUploadProductImage } from "@/lib/remote";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { buildCartWhatsAppMessage, getWhatsAppUrl } from "@/lib/whatsapp";
 import { useAuthStore, useCurrentAccount } from "@/stores/authStore";
 import { useDbStore } from "@/stores/dbStore";
@@ -14,6 +16,15 @@ import type { Product } from "@/types/catalog";
 import type { DeliveryStatus, OrderStatus } from "@/types/commerce";
 
 const fieldClass = "w-full rounded-md border border-line px-3 py-3 text-base";
+
+function fileToDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
 
 function toIntlPhone(phone: string) {
   const digits = phone.replace(/\D/g, "");
@@ -252,6 +263,7 @@ export function AdminProductFormPage() {
   const account = useCurrentAccount();
   const navigate = useNavigate();
   const { t, loc } = useI18n();
+  const [uploading, setUploading] = useState(false);
   const existing = products.find((product) => product.id === id);
   const [form, setForm] = useState<Product>(
     existing ?? {
@@ -286,6 +298,30 @@ export function AdminProductFormPage() {
     >
       <h1 className="font-display text-3xl font-bold uppercase">{existing ? t("edit") : t("addProduct")}</h1>
       <input className={fieldClass} placeholder="SKU" value={form.sku} onChange={(event) => setForm({ ...form, sku: event.target.value })} />
+      {form.imageUrl ? <img src={form.imageUrl} alt="" className="h-40 w-full rounded-md object-cover" /> : null}
+      <label className="block rounded-md border border-dashed border-line px-3 py-4 text-center text-sm font-semibold">
+        {uploading ? t("uploading") : t("choosePhoto")}
+        <input
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="mt-2 block w-full text-sm font-normal"
+          disabled={uploading}
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            setUploading(true);
+            try {
+              const imageUrl = isSupabaseConfigured
+                ? await remoteUploadProductImage(file, form.id)
+                : await fileToDataUrl(file);
+              setForm((current) => ({ ...current, imageUrl }));
+            } finally {
+              setUploading(false);
+            }
+          }}
+        />
+      </label>
       <input className={fieldClass} placeholder={t("imageUrl")} value={form.imageUrl ?? ""} onChange={(event) => setForm({ ...form, imageUrl: event.target.value || undefined })} />
       <input className={fieldClass} placeholder={t("nameFr")} value={form.name.fr} onChange={(event) => setForm({ ...form, name: { ...form.name, fr: event.target.value } })} />
       <input className={fieldClass} placeholder={t("nameAr")} value={form.name.ar} onChange={(event) => setForm({ ...form, name: { ...form.name, ar: event.target.value } })} />

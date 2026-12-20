@@ -18,6 +18,19 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <div className="overflow-hidden border-y border-line bg-ink text-white">
+        <div className="brand-ribbon flex w-max py-3 text-sm font-semibold uppercase tracking-[0.28em]">
+          {Array.from({ length: 2 }).map((_, copy) => (
+            <p key={copy} className="flex gap-10 px-5">
+              <span>ADEGSO</span>
+              <span className="text-qawi">QAWI</span>
+              <span>Oujda</span>
+              <span>{t("morocco")}</span>
+              <span>WhatsApp</span>
+            </p>
+          ))}
+        </div>
+      </div>
       <CategoryGrid />
       <ProductRail
         eyebrow={t("selection")}
