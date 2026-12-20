@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, MessageCircle, Search, ShoppingCart, User, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import { Container } from "@/components/ui/Container";
 import { storeConfig } from "@/config/store";
@@ -70,7 +71,7 @@ export function Header() {
         </button>
 
         <Link to="/" className="min-w-0" aria-label={storeConfig.name}>
-          <img src={storeConfig.assets.logo} alt="" className="h-11 w-auto sm:h-12" />
+          <BrandLogo imgClassName="h-10 sm:h-12" />
         </Link>
 
         <form onSubmit={onSearch} className="ms-auto hidden min-w-0 flex-1 items-center gap-2 md:flex">

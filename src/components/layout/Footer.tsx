@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/ui/Container";
 import { storeConfig } from "@/config/store";
 import { useI18n } from "@/hooks/useI18n";
@@ -14,7 +15,7 @@ export function Footer() {
     <footer className="mt-auto bg-qawi-dark text-white">
       <Container className="grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src={storeConfig.assets.logo} alt={storeConfig.name} className="h-12 w-auto" />
+          <BrandLogo imgClassName="h-16" />
           <p className="mt-3 text-sm text-white/80">{t("footerLead")}</p>
         </div>
         <div>

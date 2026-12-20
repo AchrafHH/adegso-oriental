@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 import { LayoutDashboard, Menu, Package, ShoppingBag, Warehouse } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { LanguageSwitch } from "@/components/i18n/LanguageSwitch";
 import { useI18n } from "@/hooks/useI18n";
@@ -51,6 +52,7 @@ function AdminAccessDenied() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
+      <BrandLogo className="mb-6" imgClassName="h-16" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminLogin")}</h1>
       <p className="mt-4 text-sm text-red-700">{t("adminDenied")}</p>
       <div className="mt-6 flex flex-col gap-3">
@@ -73,6 +75,7 @@ function AdminSetupPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
+      <BrandLogo className="mb-6" imgClassName="h-16" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminSetup")}</h1>
       <form
         className="mt-6 space-y-3"
@@ -102,6 +105,7 @@ function AdminLoginPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="mb-4 flex justify-end"><LanguageSwitch tone="light" /></div>
+      <BrandLogo className="mb-6" imgClassName="h-16" />
       <h1 className="font-display text-4xl font-bold uppercase">{t("adminLogin")}</h1>
       <form
         className="mt-6 space-y-3"
@@ -154,7 +158,9 @@ function AdminLayout() {
     <div className="min-h-svh bg-surface pb-24 lg:pb-6">
       <header className="sticky top-0 z-30 bg-adegso text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link to="/admin" className="font-display text-xl font-bold uppercase">ADEGSO</Link>
+          <Link to="/admin" aria-label="ADEGSO ORIENTAL">
+            <BrandLogo imgClassName="h-10" />
+          </Link>
           <div className="flex items-center gap-3">
             <LanguageSwitch />
             <Link to="/" className="hidden text-sm sm:inline">{t("shop")}</Link>
