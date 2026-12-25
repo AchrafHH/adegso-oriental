@@ -258,6 +258,17 @@ export function AdminProductsPage() {
   const products = useDbStore((state) => state.products);
   const setProductStatus = useDbStore((state) => state.setProductStatus);
   const { t, loc, locale } = useI18n();
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<"all" | Product["status"]>("draft");
+  const [visible, setVisible] = useState(40);
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return products.filter((product) => {
+      if (status !== "all" && product.status !== status) return false;
+      if (!needle) return true;
+      return [product.sku, product.name.fr, product.name.ar].some((value) => value.toLowerCase().includes(needle));
+    });
+  }, [products, query, status]);
 
   return (
     <div>
@@ -265,8 +276,33 @@ export function AdminProductsPage() {
         <h1 className="font-display text-3xl font-bold uppercase">{t("products")}</h1>
         <Button to="/admin/produits/nouveau" className="w-full sm:w-auto">{t("addProduct")}</Button>
       </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_180px]">
+        <input
+          className={fieldClass}
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setVisible(40);
+          }}
+          placeholder={t("searchPlaceholder")}
+        />
+        <select
+          className={fieldClass}
+          value={status}
+          onChange={(event) => {
+            setStatus(event.target.value as "all" | Product["status"]);
+            setVisible(40);
+          }}
+        >
+          <option value="all">{t("all")}</option>
+          <option value="draft">{t("draft")}</option>
+          <option value="published">{t("published")}</option>
+          <option value="archived">{t("archived")}</option>
+        </select>
+      </div>
+      <p className="mt-3 text-sm text-muted">{filtered.length} {t("productsCount")}</p>
       <div className="mt-4 space-y-3">
-        {products.map((product) => (
+        {filtered.slice(0, visible).map((product) => (
           <article key={product.id} className="rounded-xl border border-line p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">{product.sku} · {product.universe.toUpperCase()}</p>
             <h2 className="mt-1 text-lg font-semibold">{loc(product.name)}</h2>
@@ -280,6 +316,9 @@ export function AdminProductsPage() {
           </article>
         ))}
       </div>
+      {visible < filtered.length ? (
+        <Button className="mt-4 w-full" variant="outline" onClick={() => setVisible((count) => count + 40)}>{t("showMore")}</Button>
+      ) : null}
     </div>
   );
 }

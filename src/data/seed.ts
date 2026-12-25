@@ -1,4 +1,5 @@
 import { storeConfig } from "@/config/store";
+import { adegsoCatalogProducts } from "@/data/adegsoCatalog";
 import type { Category, Manufacturer, Product } from "@/types/catalog";
 import type { ShippingZone, StoreSettings } from "@/types/commerce";
 
@@ -20,47 +21,7 @@ export const seedManufacturers: Manufacturer[] = [
   { id: "qawi", name: "QAWI" },
 ];
 
-export const seedProducts: Product[] = [
-  {
-    id: "p-out-001", slug: "pince-universelle-adegso", sku: "OUT-001",
-    name: { fr: "Pince universelle ADEGSO", ar: "كماشة متعددة الاستعمال ADEGSO" },
-    description: { fr: "Pince universelle robuste pour les travaux de bricolage et d'atelier.", ar: "كماشة متينة لأشغال الإصلاح والورشة." },
-    price: 89, universe: "adegso", manufacturer: "ADEGSO", categoryId: "outillage-manuel", stock: 24,
-    isNew: false, isPopular: true, isPromo: false, status: "published",
-    attributes: { fr: { Longueur: "180 mm", Matière: "Acier" }, ar: { الطول: "180 مم", المادة: "فولاذ" } },
-  },
-  {
-    id: "p-bri-014", slug: "jeu-tournevis-adegso", sku: "BRI-014",
-    name: { fr: "Jeu de tournevis ADEGSO", ar: "طقم مفكات ADEGSO" },
-    description: { fr: "Assortiment de tournevis pour vis fendues et cruciformes.", ar: "مجموعة مفكات للبراغي المشقوقة والمتصالبة." },
-    price: 129, compareAtPrice: 159, universe: "adegso", manufacturer: "ADEGSO", categoryId: "bricolage", stock: 18,
-    isNew: false, isPopular: true, isPromo: true, status: "published",
-    attributes: { fr: { Pièces: "8", Manche: "Bi-matière" }, ar: { القطع: "8", المقبض: "ثنائي المادة" } },
-  },
-  {
-    id: "p-bri-008", slug: "marteau-menuisier-adegso", sku: "BRI-008",
-    name: { fr: "Marteau de menuisier", ar: "مطرقة نجارة" },
-    description: { fr: "Marteau équilibré pour l'atelier et les travaux de menuiserie.", ar: "مطرقة متوازنة للورشة وأشغال النجارة." },
-    price: 75, universe: "adegso", manufacturer: "ADEGSO", categoryId: "bricolage", stock: 30,
-    isNew: true, isPopular: false, isPromo: false, status: "published",
-    attributes: { fr: { Poids: "500 g" }, ar: { الوزن: "500 غ" } },
-  },
-  {
-    id: "p-bri-021", slug: "metre-ruban-5m", sku: "BRI-021",
-    name: { fr: "Mètre ruban 5 m", ar: "متر شريطي 5 م" },
-    description: { fr: "Mètre ruban compact avec blocage, adapté aux mesures de chantier.", ar: "متر شريطي مدمج مع قفل مناسب لقياسات الورش." },
-    price: 39, universe: "adegso", manufacturer: "ADEGSO", categoryId: "accessoires", stock: 42,
-    isNew: true, isPopular: true, isPromo: false, status: "published",
-    attributes: { fr: { Longueur: "5 m" }, ar: { الطول: "5 م" } },
-  },
-  {
-    id: "p-pro-040", slug: "niveau-bulle-60", sku: "PRO-040",
-    name: { fr: "Niveau à bulle 60 cm", ar: "ميزان ماء 60 سم" },
-    description: { fr: "Niveau professionnel pour l'alignement et la pose.", ar: "ميزان مهني للمحاذاة والتركيب." },
-    price: 95, universe: "adegso", manufacturer: "ADEGSO", categoryId: "outillage-professionnel", stock: 12,
-    isNew: false, isPopular: false, isPromo: false, status: "published",
-    attributes: { fr: { Longueur: "60 cm" }, ar: { الطول: "60 سم" } },
-  },
+const demoQawiProducts: Product[] = [
   {
     id: "p-elc-001", slug: "perceuse-electrique-qawi", sku: "ELC-001",
     name: { fr: "Perceuse électrique QAWI", ar: "مثقاب كهربائي QAWI" },
@@ -109,15 +70,11 @@ export const seedProducts: Product[] = [
     isNew: false, isPopular: true, isPromo: false, status: "published",
     attributes: { fr: { Capacité: "16 L" }, ar: { السعة: "16 لتر" } },
   },
-  {
-    id: "p-ind-003", slug: "coffret-douilles-industriel", sku: "IND-003",
-    name: { fr: "Coffret de douilles industriel", ar: "صندوق لقم صناعي" },
-    description: { fr: "Coffret de douilles pour la maintenance technique et industrielle.", ar: "صندوق لقم للصيانة التقنية والصناعية." },
-    price: 410, compareAtPrice: 469, universe: "adegso", manufacturer: "ADEGSO", categoryId: "industriel", stock: 6,
-    isNew: false, isPopular: false, isPromo: true, status: "published",
-    attributes: { fr: { Pièces: "24" }, ar: { القطع: "24" } },
-  },
 ];
+
+export const seedProducts: Product[] = [...adegsoCatalogProducts, ...demoQawiProducts];
+
+export const retiredDemoProductIds = ["p-out-001", "p-bri-014", "p-bri-008", "p-bri-021", "p-pro-040", "p-ind-003"];
 
 export const seedZones: ShippingZone[] = [
   { id: "national", name: { fr: "Maroc", ar: "المغرب" }, type: "national", matchValue: "MA" },

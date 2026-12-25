@@ -28,7 +28,7 @@ export function ProductVisual({
   if (product.imageUrl) {
     return (
       <div className={cn("relative aspect-[4/3] overflow-hidden bg-surface", className)}>
-        <img src={product.imageUrl} alt="" className="h-full w-full object-cover" />
+        <img src={product.imageUrl} alt="" className="h-full w-full object-contain bg-white" />
       </div>
     );
   }

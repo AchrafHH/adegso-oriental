@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { seedCategories, seedManufacturers, seedProducts, seedSettings, seedZones } from "@/data/seed";
+import { retiredDemoProductIds, seedCategories, seedManufacturers, seedProducts, seedSettings, seedZones } from "@/data/seed";
 import { createId, createOrderNumber, createTrackingToken } from "@/lib/ids";
 import {
   fetchAdminData,
@@ -83,6 +83,45 @@ type DbState = {
 };
 
 const now = () => new Date().toISOString();
+const seedProductById = new Map(seedProducts.map((product) => [product.id, product]));
+const retiredDemoIds = new Set(retiredDemoProductIds);
+
+function productChanged(product: Product, seed: Product) {
+  return (
+    product.price !== seed.price ||
+    product.stock !== seed.stock ||
+    product.status !== seed.status ||
+    product.imageUrl !== seed.imageUrl ||
+    product.name.fr !== seed.name.fr ||
+    product.name.ar !== seed.name.ar ||
+    product.description.fr !== seed.description.fr ||
+    product.description.ar !== seed.description.ar ||
+    product.categoryId !== seed.categoryId ||
+    product.universe !== seed.universe
+  );
+}
+
+export function mergeCatalogProducts(stored?: Product[]) {
+  if (!stored?.length) return seedProducts;
+  const storedById = new Map(stored.map((product) => [product.id, product]));
+  const merged = seedProducts.map((product) => storedById.get(product.id) ?? product);
+  const extras = stored.filter((product) => !seedProductById.has(product.id) && !retiredDemoIds.has(product.id));
+  return [...merged, ...extras];
+}
+
+function persistableProducts(products: Product[]) {
+  return products.filter((product) => {
+    const seed = seedProductById.get(product.id);
+    return !seed || productChanged(product, seed);
+  });
+}
+
+function mergeRemoteProducts(remote: Product[], local: Product[]) {
+  if (!remote.length) return local;
+  const remoteById = new Map(remote.map((product) => [product.id, product]));
+  const localIds = new Set(local.map((product) => product.id));
+  return [...local.map((product) => remoteById.get(product.id) ?? product), ...remote.filter((product) => !localIds.has(product.id))];
+}
 
 export const useDbStore = create<DbState>()(
   persist(
@@ -105,7 +144,7 @@ export const useDbStore = create<DbState>()(
         if (!isSupabaseConfigured) return;
         const catalog = await fetchCatalog();
         set({
-          products: catalog.products.length > 0 ? catalog.products : get().products,
+          products: mergeRemoteProducts(catalog.products, get().products),
           categories: catalog.categories.length > 0 ? catalog.categories : get().categories,
           manufacturers: catalog.manufacturers.length > 0 ? catalog.manufacturers : get().manufacturers,
           zones: catalog.zones.length > 0 ? catalog.zones : get().zones,
@@ -462,7 +501,21 @@ export const useDbStore = create<DbState>()(
         if (isSupabaseConfigured) void remoteLog(log);
       },
     }),
-    { name: "adegso-oriental-db-v2" },
+    {
+      name: "adegso-oriental-db-v2",
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<DbState>;
+        return {
+          ...current,
+          ...stored,
+          products: mergeCatalogProducts(stored.products),
+        };
+      },
+      partialize: (state) => ({
+        ...state,
+        products: persistableProducts(state.products),
+      }),
+    },
   ),
 );
 

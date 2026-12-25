@@ -265,6 +265,7 @@ export const messages = {
     uploading: "Envoi de la photo...",
     pauseVideo: "Mettre la vidéo en pause",
     playVideo: "Lire la vidéo",
+    showMore: "Afficher plus",
   },
   ar: {
     skip: "تخطي إلى المحتوى",
@@ -530,6 +531,7 @@ export const messages = {
     uploading: "جارٍ إرسال الصورة...",
     pauseVideo: "إيقاف الفيديو",
     playVideo: "تشغيل الفيديو",
+    showMore: "عرض المزيد",
   },
 } as const;
 
