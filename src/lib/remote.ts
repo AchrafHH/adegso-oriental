@@ -153,10 +153,24 @@ function settingsFromRows(rows: Array<{ key: string; value: string }>, fallback:
   };
 }
 
+async function fetchAllRows<T>(table: string) {
+  const client = requireClient();
+  const pageSize = 1000;
+  const rows: T[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await client.from(table).select("*").range(from, from + pageSize - 1);
+    if (error) throw error;
+    const chunk = (data ?? []) as T[];
+    rows.push(...chunk);
+    if (chunk.length < pageSize) break;
+  }
+  return rows;
+}
+
 export async function fetchCatalog() {
   const client = requireClient();
   const [products, categories, manufacturers, zones, rates, settings] = await Promise.all([
-    client.from("products").select("*"),
+    fetchAllRows<ProductRow>("products"),
     client.from("categories").select("*"),
     client.from("manufacturers").select("*"),
     client.from("shipping_zones").select("*"),
@@ -164,7 +178,6 @@ export async function fetchCatalog() {
     client.from("store_settings").select("*"),
   ]);
 
-  if (products.error) throw products.error;
   if (categories.error) throw categories.error;
   if (manufacturers.error) throw manufacturers.error;
   if (zones.error) throw zones.error;
@@ -172,7 +185,7 @@ export async function fetchCatalog() {
   if (settings.error) throw settings.error;
 
   return {
-    products: ((products.data ?? []) as ProductRow[]).map(mapProduct),
+    products: products.map(mapProduct),
     categories: ((categories.data ?? []) as Array<Record<string, string>>).map((row) => ({
       id: row.id,
       slug: row.slug,
@@ -337,6 +350,16 @@ export async function remoteGetOrderByToken(token: string) {
 export async function remoteUpsertProduct(product: Product) {
   const { error } = await requireClient().from("products").upsert(productRow(product));
   if (error) throw error;
+}
+
+export async function remoteUpsertProducts(products: Product[]) {
+  const client = requireClient();
+  const batchSize = 100;
+  for (let index = 0; index < products.length; index += batchSize) {
+    const chunk = products.slice(index, index + batchSize).map(productRow);
+    const { error } = await client.from("products").upsert(chunk);
+    if (error) throw error;
+  }
 }
 
 export async function remoteUpsertCategory(category: Category) {

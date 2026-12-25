@@ -266,6 +266,7 @@ export const messages = {
     pauseVideo: "Mettre la vidéo en pause",
     playVideo: "Lire la vidéo",
     showMore: "Afficher plus",
+    catalogSynced: "Les prix, stocks et publications sont enregistrés dans la base du magasin.",
   },
   ar: {
     skip: "تخطي إلى المحتوى",
@@ -532,6 +533,7 @@ export const messages = {
     pauseVideo: "إيقاف الفيديو",
     playVideo: "تشغيل الفيديو",
     showMore: "عرض المزيد",
+    catalogSynced: "الأسعار والمخزون والنشر محفوظة في قاعدة بيانات المتجر.",
   },
 } as const;
 

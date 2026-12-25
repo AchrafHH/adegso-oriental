@@ -301,6 +301,7 @@ export function AdminProductsPage() {
         </select>
       </div>
       <p className="mt-3 text-sm text-muted">{filtered.length} {t("productsCount")}</p>
+      <p className="mt-1 text-sm text-muted">{t("catalogSynced")}</p>
       <div className="mt-4 space-y-3">
         {filtered.slice(0, visible).map((product) => (
           <article key={product.id} className="rounded-xl border border-line p-4">

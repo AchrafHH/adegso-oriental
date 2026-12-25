@@ -23,6 +23,7 @@ import {
   remoteUpsertCategory,
   remoteUpsertManufacturer,
   remoteUpsertProduct,
+  remoteUpsertProducts,
 } from "@/lib/remote";
 import { resolveShippingFee } from "@/lib/shipping";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -152,6 +153,13 @@ export const useDbStore = create<DbState>()(
           settings: catalog.settingsFromRows(catalog.settingsRows, get().settings),
         });
         if (userId && role === "admin") {
+          const remoteIds = new Set(catalog.products.map((product) => product.id));
+          const missing = get().products.filter((product) => !remoteIds.has(product.id));
+          if (missing.length > 0) {
+            await remoteUpsertProducts(missing);
+            const refreshed = await fetchCatalog();
+            set({ products: mergeRemoteProducts(refreshed.products, get().products) });
+          }
           const admin = await fetchAdminData();
           const current = get().accounts.find((item) => item.id === userId);
           set({
